@@ -1,0 +1,1 @@
+arduino-cli compile --upload firmware/bass_fx
