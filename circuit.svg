@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 790" font-family="sans-serif" font-size="14">
-  <rect x="0" y="0" width="1010" height="790" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 1080" font-family="sans-serif" font-size="14">
+  <rect x="0" y="0" width="1010" height="1080" fill="#ffffff"/>
   <!-- required parts -->
   <g fill="none" stroke="#222" stroke-width="2">
     <!-- piezo -->
@@ -137,5 +137,71 @@
     <text x="600" y="672">gain ≈ 1 + Rg2/Rg1 ≈ 5.7</text>
     <text x="600" y="690">use if readings swing only a few hundred counts</text>
   </g>
-  <text x="20" y="780" fill="#888" font-size="12">Faded parts in a dotted box are optional. Long-dashed boxes are inside the Arduino.</text>
+  <!-- ⑥ output stage -->
+  <g fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="8 4">
+    <rect x="20" y="845" width="120" height="70"/>
+  </g>
+  <g fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="3 4">
+    <rect x="175" y="830" width="205" height="160" rx="12"/>
+    <rect x="575" y="830" width="175" height="160" rx="12"/>
+  </g>
+  <g fill="none" stroke="#222" stroke-width="2">
+    <line x1="140" y1="880" x2="200" y2="880"/>
+    <line x1="380" y1="880" x2="470" y2="880"/>
+    <line x1="470" y1="862" x2="470" y2="898"/>
+    <path d="M482 862 Q474 880 482 898"/>
+    <line x1="478" y1="880" x2="800" y2="880"/>
+    <rect x="800" y="855" width="70" height="50"/>
+    <line x1="820" y1="905" x2="820" y2="950"/>
+    <line x1="808" y1="950" x2="832" y2="950"/><line x1="812" y1="955" x2="828" y2="955"/><line x1="816" y1="960" x2="824" y2="960"/>
+  </g>
+  <g fill="none" stroke="#222" stroke-width="2" opacity="0.4">
+    <rect x="200" y="870" width="60" height="20"/>
+    <line x1="260" y1="880" x2="380" y2="880"/>
+    <line x1="320" y1="880" x2="320" y2="915"/>
+    <line x1="305" y1="915" x2="335" y2="915"/>
+    <line x1="305" y1="925" x2="335" y2="925"/>
+    <line x1="320" y1="925" x2="320" y2="950"/>
+    <line x1="308" y1="950" x2="332" y2="950"/><line x1="312" y1="955" x2="328" y2="955"/><line x1="316" y1="960" x2="324" y2="960"/>
+    <line x1="640" y1="880" x2="640" y2="900"/>
+    <rect x="630" y="900" width="20" height="45"/>
+    <line x1="640" y1="945" x2="640" y2="955"/>
+    <line x1="628" y1="955" x2="652" y2="955"/><line x1="632" y1="960" x2="648" y2="960"/><line x1="636" y1="965" x2="644" y2="965"/>
+  </g>
+  <g fill="#222" opacity="0.4">
+    <circle cx="320" cy="880" r="4"/><circle cx="640" cy="880" r="4"/>
+  </g>
+  <g fill="#222">
+    <text x="30" y="875">Arduino DAC</text>
+    <text x="30" y="897" font-size="12">pin A0</text>
+    <text x="446" y="852">Co 4.7 µF</text>
+    <text x="456" y="876" font-size="13">+</text>
+    <text x="420" y="922" font-size="12">+ toward DAC,</text>
+    <text x="420" y="937" font-size="12">− stripe toward jack</text>
+    <text x="808" y="877" font-size="12">1/4" jack</text>
+    <text x="808" y="895" font-size="12">tip ←</text>
+    <text x="830" y="935" font-size="12">sleeve</text>
+    <text x="880" y="885" font-size="13">→ active</text>
+    <text x="880" y="902" font-size="13">speaker</text>
+  </g>
+  <g fill="#222" opacity="0.5">
+    <text x="200" y="862">Ro 1 kΩ</text>
+    <text x="300" y="922" text-anchor="end">Cr 10 nF</text>
+    <text x="658" y="928">Rp 100 kΩ</text>
+  </g>
+  <g fill="#888" font-size="12" font-style="italic">
+    <text x="183" y="847">optional</text>
+    <text x="183" y="980">if skipped: wire straight through</text>
+    <text x="583" y="847">optional</text>
+    <text x="583" y="980">anti-pop</text>
+  </g>
+  <g fill="#888" text-anchor="middle" font-size="13">
+    <text x="80" y="1020">DAC</text>
+    <text x="278" y="1020">reconstruction low-pass</text>
+    <text x="475" y="1020">DC blocker</text>
+    <text x="642" y="1020">pull-down</text>
+    <text x="860" y="1020">to speaker</text>
+  </g>
+  <text x="20" y="810" fill="#222" font-weight="bold">⑥ Output stage</text>
+  <text x="20" y="1068" fill="#888" font-size="12">Faded parts in a dotted box are optional. Long-dashed boxes are inside the Arduino.</text>
 </svg>
