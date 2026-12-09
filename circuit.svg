@@ -74,10 +74,10 @@
     <text x="100" y="420" font-size="12">sleeve</text>
     <text x="160" y="312">Rs 10 kΩ</text>
     <text x="300" y="35">+5 V</text>
-    <text x="300" y="80">R1 100 kΩ</text>
-    <text x="300" y="170">R2 100 kΩ</text>
+    <text x="300" y="80">R1 91 kΩ</text>
+    <text x="300" y="170">R2 91 kΩ</text>
     <text x="296" y="112" font-size="12">≈2.5 V</text>
-    <text x="396" y="232" fill="#d9480f" font-weight="bold">Rb 2.2 MΩ</text>
+    <text x="396" y="232" fill="#d9480f" font-weight="bold">Rb 510 kΩ</text>
     <text x="396" y="250" font-size="12" fill="#d9480f">sets bass cutoff</text>
     <text x="490" y="337">+</text>
     <text x="490" y="396">−</text>

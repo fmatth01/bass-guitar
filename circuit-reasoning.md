@@ -8,10 +8,10 @@ Every part lists an **acceptable range** to use if you can't find the exact valu
 
 | Part | Value | Acceptable range | Status |
 |---|---|---|---|
-| Piezo pickup + input jack | — | any jack matching the pickup's plug | Required |
+| Piezo pickup + input jack | $C_p$ measured 17.5–18 nF | any jack matching the pickup's plug | Required |
 | Rs | 10 kΩ | 4.7–47 kΩ | Required (protection) |
-| R1, R2 | 100 kΩ each | 10–470 kΩ, both the same value | Required |
-| Rb | 2.2 MΩ | 1–10 MΩ, at least $8 / C_p$(nF) MΩ | Required |
+| R1, R2 | 91 kΩ each (as built) | 10–470 kΩ, both the same value | Required |
+| Rb | 510 kΩ (as built, for $C_p$ = 17.5–18 nF) | at least $8 / C_p$(nF) MΩ, up to 10 MΩ | Required |
 | Cf | 10 µF electrolytic | 1–100 µF | Optional |
 | Op-amp + A2→A3 jumper | on-chip | — | Required |
 | Gain stage: Rg2, Rg1, Cg (replaces the jumper) | 47 kΩ, 10 kΩ, 10 µF electrolytic | Rg1 4.7–22 kΩ; Rg2 = Rg1 × (gain − 1); Cg ≥ 0.1 s ÷ Rg1 | Optional |
@@ -23,11 +23,32 @@ Every part lists an **acceptable range** to use if you can't find the exact valu
 | Rp | 100 kΩ | 47 kΩ–1 MΩ | Optional |
 | Output jack | 1/4" mono (TS) | a TRS jack works too, with the ring left unconnected | Required |
 
+## Resistor color codes
+
+All resistors in this build are 4-band, 5% tolerance (usually a tan body). Read the bands starting from the end where they're bunched together. The gold tolerance band sits slightly apart, at the other end. The order is: digit, digit, multiplier, tolerance (gold).
+
+Values marked "as built" are the parts you have; the rest are design values.
+
+| Part | Value | Bands |
+|---|---|---|
+| Rs | 10 kΩ (as built) | brown, black, orange, gold |
+| R1, R2 | 91 kΩ (as built) | white, brown, orange, gold |
+| Rb | 510 kΩ (as built) | green, brown, yellow, gold |
+| Rg1 (optional) | 10 kΩ | brown, black, orange, gold |
+| Rg2 (optional) | 47 kΩ | yellow, violet, orange, gold |
+| Ra (optional) | 1 kΩ | brown, black, red, gold |
+| Ro (optional) | 1 kΩ | brown, black, red, gold |
+| Rp (optional) | 100 kΩ | brown, black, yellow, gold |
+
+Rs and Rg1 are the same value (10 kΩ), and so are Ra and Ro (1 kΩ), so keep them labeled on the breadboard. If you're unsure, check with a multimeter's Ω setting; that's faster than squinting at bands.
+
 ## ① Piezo pickup and jack — required
 
 The piezo crystal makes a small voltage when the string squeezes it. Electrically it behaves like a voltage source in series with a small capacitor, $C_p$ (typically 1–20 nF). On the jack, the tip carries the signal and the sleeve goes to Arduino GND.
 
 Measure $C_p$ with a multimeter in capacitance mode across tip and sleeve, with the cable you'll actually use connected. That number determines Rb.
+
+**As built:** $C_p$ measured **17.5–18 nF** across the pickups.
 
 **Acceptable range:** any jack that fits the pickup's plug: 1/4" or 3.5 mm, mono (TS) or stereo (TRS). For a TRS jack, use tip and sleeve and leave the ring unconnected.
 
@@ -39,7 +60,7 @@ Rs has no effect on the sound, because it's tiny compared to Rb and the op-amp i
 
 **Acceptable range:** 4.7–47 kΩ. Lower values protect less; higher values add a little hiss. Anything in this range is still tiny next to Rb.
 
-## ② R1 and R2, 100 kΩ each — required
+## ② R1 and R2, 91 kΩ each (as built) — required
 
 The piezo swings above and below 0 V, but the ADC can only read 0–5 V. Anything below 0 V would be chopped off, which distorts every note.
 
@@ -61,7 +82,7 @@ There's also partial cancellation: by default the ADC measures against the same 
 
 **Acceptable range:** 1–100 µF, rated 10 V or higher. Bigger smooths more but takes longer to settle at power-on.
 
-## ② Rb, 2.2 MΩ — required, and the key part for bass
+## ② Rb, 510 kΩ (as built) — required, and the key part for bass
 
 Rb carries the 2.5 V bias to A1. Its size is what keeps the bass.
 
@@ -77,15 +98,21 @@ $$f_c = \frac{1}{2\pi \cdot R_b \cdot C_p}$$
 
 Aim for 20 Hz or lower; low E on a bass is 41 Hz.
 
-Why not wire the R1/R2 midpoint straight to A1? The divider looks like 50 kΩ to the piezo, which with 10 nF puts the cutoff around 320 Hz and removes every bass fundamental.
+Why not wire the R1/R2 midpoint straight to A1? The divider looks like about 45 kΩ to the piezo (91k‖91k). With your 17.5–18 nF pickups that puts the cutoff around 200 Hz, which removes every bass fundamental.
 
 Rb doesn't change the bias voltage, because almost no current flows into the op-amp input, so almost no voltage is lost across Rb.
 
-**Acceptable range:** 1–10 MΩ, at least:
+**Acceptable range:** at least the value below, up to 10 MΩ:
 
 $$R_b \geq \frac{8}{C_p \text{ in nF}} \text{ MΩ}$$
 
 That's the value that puts $f_c$ at 20 Hz. For example, a 5 nF pickup needs at least 1.6 MΩ, and a 1 nF pickup needs at least 8 MΩ. Above 10 MΩ the input starts picking up hum and leakage, so stay at 10 MΩ or below.
+
+**As built:** $C_p$ measured 17.5–18 nF, so the minimum is 8 / 17.5 ≈ 0.46 MΩ (0.44 MΩ at 18 nF). The 510 kΩ part is above it:
+
+$$f_c = \frac{1}{2\pi \cdot 510\text{ kΩ} \cdot (17.5\text{ to }18)\text{ nF}} \approx 17\text{–}18 \text{ Hz}$$
+
+That's below the 20 Hz target. Counting the divider's 45.5 kΩ (91k‖91k) in series, it's about 16 Hz.
 
 ## ③ Op-amp follower: on-chip, A1/A2/A3 plus a jumper — required
 
